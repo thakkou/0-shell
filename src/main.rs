@@ -1,5 +1,7 @@
 use std::io::{self, Write};
 
+mod commands;
+
 fn main() {
     let mut input;
     loop {
@@ -14,11 +16,13 @@ fn main() {
 
         let args = parse_arguments(&input).unwrap();
 
-        for arg in args {
-            println!("{}", arg);
+        let name = &args[0];
+        match commands::command_resolver(name) {
+            None => println!("Command '{}' not found", name),
+            Some(v) => {
+                (v.callback)(args.iter().skip(1).cloned().collect());
+            },
         }
-
-        // print!("{}", input);
     }
 }
 
