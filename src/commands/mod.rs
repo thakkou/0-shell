@@ -16,6 +16,7 @@ pub type Callback = fn(Vec<String>) -> i32;
 // can use Result and ExitCode instead !
 // used general boxed error instead !
 
+#[allow(unused)] // for name
 pub struct Command {
     pub name: &'static str,
     pub callback: Callback,
