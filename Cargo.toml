@@ -5,3 +5,11 @@ edition = "2024"
 
 [dependencies]
 crossterm = "0.29.0"
+
+[workspace]
+members = [
+    "commands/*",
+]
+
+[workspace.package]
+edition = "2021"

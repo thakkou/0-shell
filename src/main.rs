@@ -1,16 +1,13 @@
 use std::io::{self, Write};
 
 mod utilities;
-mod commands;
-
-use crossterm::style::Stylize;
 use utilities::read::*;
 
 fn main() {
     let mut input = String::new();
     loop {
         // 1. Prompt
-        print!("{}{} ", utilities::pwd::get_pwd(), "$".yellow().bold());
+        print!("{}", utilities::prompt::prompt());
         io::stdout().flush().unwrap(); // use ? instead
 
         // 2. Read the line from stdin
@@ -29,12 +26,7 @@ fn main() {
                 let args = utilities::lexer::parse_arguments(&input).unwrap();
         
                 let name = &args[0];
-                match commands::command_resolver(name) {
-                    None => println!("Command '{}' not found", name),
-                    Some(v) => {
-                        (v.callback)(args.iter().skip(1).cloned().collect());
-                    },
-                }
+                utilities::execute::execute(name, &args[1..]);
             }
         }
     }
